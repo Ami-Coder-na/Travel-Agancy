@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderNest - Explore the World, Stress-Free</title>
+  <meta name="description" content="Handpicked tour packages, flights, hotels, visa assistance and complete travel planning. Explore the world stress-free with WanderNest.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Tailwind/CSS Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation & Contact Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-earth-americas logo-icon"></i>
+        <span>WanderNest</span>
+      </a>
+      <nav class="nav-bar" id="navBar">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#trending" class="nav-link">Packages</a>
+        <a href="#styles" class="nav-link">Destinations</a>
+        <a href="#features" class="nav-link">Services</a>
+        <a href="#planner" class="nav-link">About Us</a>
+        <a href="#testimonials" class="nav-link">Blog</a>
+        <a href="#faqs" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-right">
+        <div class="contact-info">
+          <i class="fa-solid fa-phone-volume"></i>
+          <div>
+            <span class="phone-num">+880 1234-567890</span>
+            <span class="phone-label">24/7 Travel Support</span>
+          </div>
+        </div>
+        <button class="btn btn-primary enquire-btn" onclick="openEnquireModal()">Enquire Now</button>
+        <button class="mobile-nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-tagline">Explore the World,</span>
+        <h1 class="hero-title">Stress-Free</h1>
+        <p class="hero-description">
+          Handpicked tour packages, flights, hotels, visa assistance and complete travel planning &ndash; all in one trusted place.
+        </p>
+        <div class="hero-cta-buttons">
+          <a href="#packages" class="btn btn-primary">Explore Packages <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#planner" class="btn btn-secondary">Plan My Trip</a>
+        </div>
+        
+        <!-- Trust Metrics -->
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <span class="metric-val">10K+</span>
+              <span class="metric-label">Happy Travelers</span>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div>
+              <span class="metric-val">50+</span>
+              <span class="metric-label">Destinations</span>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+              <span class="metric-val">24/7</span>
+              <span class="metric-label">Travel Support</span>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div>
+              <span class="metric-val">Best Price</span>
+              <span class="metric-label">Guarantee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Search Form Panel -->
+      <div class="hero-search-panel">
+        <h3 class="search-panel-title">Find My Perfect Trip</h3>
+        <form class="search-form" id="heroSearchForm">
+          <div class="form-group">
+            <label for="searchDestination"><i class="fa-solid fa-location-dot"></i> Destination</label>
+            <input type="text" id="searchDestination" placeholder="Where do you want to go?">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="searchDate"><i class="fa-solid fa-calendar-days"></i> Travel Date</label>
+              <input type="date" id="searchDate">
+            </div>
+            <div class="form-group">
+              <label for="searchTravelers"><i class="fa-solid fa-user-group"></i> Travelers</label>
+              <select id="searchTravelers">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3+ Adults</option>
+                <option value="family">Family (2+2)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="searchBudget"><i class="fa-solid fa-wallet"></i> Budget Range</label>
+              <select id="searchBudget">
+                <option value="any" selected>Any Budget</option>
+                <option value="low">Under ৳20,000</option>
+                <option value="mid">৳20,000 - ৳50,000</option>
+                <option value="high">৳50,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="searchType"><i class="fa-solid fa-compass"></i> Trip Type</label>
+              <select id="searchType">
+                <option value="any" selected>Any Type</option>
+                <option value="honeymoon">Honeymoon</option>
+                <option value="adventure">Adventure</option>
+                <option value="family">Family Tour</option>
+                <option value="budget">Budget Trip</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block search-submit-btn">
+            Search Packages <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Destinations Section -->
+  <section class="trending-section" id="trending">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Trending Destinations <span class="deco-plane"><i class="fa-solid fa-plane-departure"></i></span></h2>
+          <p class="section-subtitle">Choose from our most loved destinations and start your journey.</p>
+        </div>
+        <a href="#packages" class="btn btn-outline" id="viewAllDestinations">View All Destinations</a>
+      </div>
+
+      <div class="trending-grid">
+        <!-- Destination Card 1 -->
+        <div class="destination-card" data-destination="coxs-bazar">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=600&q=80" alt="Cox's Bazar">
+            <span class="card-badge badge-best">Best Seller</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Cox's Bazar</h3>
+            <div class="card-meta">
+              <span class="card-duration"><i class="fa-regular fa-clock"></i> 3 Days / 2 Nights</span>
+              <span class="card-price">From <span class="price-val">৳4,999</span></span>
+            </div>
+            <div class="card-footer">
+              <span class="card-rating"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Card 2 -->
+        <div class="destination-card" data-destination="sajek">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc18a52b?auto=format&fit=crop&w=600&q=80" alt="Sajek Valley">
+            <span class="card-badge badge-nature">Nature</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Sajek Valley</h3>
+            <div class="card-meta">
+              <span class="card-duration"><i class="fa-regular fa-clock"></i> 2 Days / 1 Night</span>
+              <span class="card-price">From <span class="price-val">৳6,500</span></span>
+            </div>
+            <div class="card-footer">
+              <span class="card-rating"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Card 3 -->
+        <div class="destination-card" data-destination="maldives">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=600&q=80" alt="Maldives">
+            <span class="card-badge badge-honeymoon">Honeymoon</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Maldives</h3>
+            <div class="card-meta">
+              <span class="card-duration"><i class="fa-regular fa-clock"></i> 4 Days / 3 Nights</span>
+              <span class="card-price">From <span class="price-val">৳65,000</span></span>
+            </div>
+            <div class="card-footer">
+              <span class="card-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Card 4 -->
+        <div class="destination-card" data-destination="dubai">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai">
+            <span class="card-badge badge-popular">Popular</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Dubai</h3>
+            <div class="card-meta">
+              <span class="card-duration"><i class="fa-regular fa-clock"></i> 4 Days / 3 Nights</span>
+              <span class="card-price">From <span class="price-val">৳42,000</span></span>
+            </div>
+            <div class="card-footer">
+              <span class="card-rating"><i class="fa-solid fa-star"></i> 4.6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Card 5 -->
+        <div class="destination-card" data-destination="thailand">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1528181304800-2f17024136a0?auto=format&fit=crop&w=600&q=80" alt="Thailand">
+            <span class="card-badge badge-adventure">Adventure</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Thailand</h3>
+            <div class="card-meta">
+              <span class="card-duration"><i class="fa-regular fa-clock"></i> 5 Days / 4 Nights</span>
+              <span class="card-price">From <span class="price-val">৳39,000</span></span>
+            </div>
+            <div class="card-footer">
+              <span class="card-rating"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Trips That Match Your Style Section -->
+  <section class="styles-section" id="styles">
+    <div class="container">
+      <h2 class="section-title text-center">Find Trips That Match Your Style</h2>
+      <div class="styles-grid">
+        <div class="style-item" data-style="honeymoon">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-heart"></i></div>
+          <span class="style-label">Honeymoon Trips</span>
+        </div>
+        <div class="style-item" data-style="family">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-people-group"></i></div>
+          <span class="style-label">Family Tours</span>
+        </div>
+        <div class="style-item" data-style="adventure">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-mountain-sun"></i></div>
+          <span class="style-label">Adventure Travel</span>
+        </div>
+        <div class="style-item" data-style="corporate">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-briefcase"></i></div>
+          <span class="style-label">Corporate Tours</span>
+        </div>
+        <div class="style-item" data-style="group">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-users-rays"></i></div>
+          <span class="style-label">Group Packages</span>
+        </div>
+        <div class="style-item" data-style="luxury">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-crown"></i></div>
+          <span class="style-label">Luxury Holidays</span>
+        </div>
+        <div class="style-item" data-style="budget">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-piggy-bank"></i></div>
+          <span class="style-label">Budget Trips</span>
+        </div>
+        <div class="style-item" data-style="visa">
+          <div class="style-icon-wrapper"><i class="fa-solid fa-passport"></i></div>
+          <span class="style-label">Visa & Flight Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Travel Packages Section -->
+  <section class="packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Travel Packages</h2>
+        </div>
+        <div class="package-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="international">International</button>
+          <button class="filter-btn" data-filter="domestic">Domestic</button>
+          <button class="filter-btn" data-filter="honeymoon">Honeymoon</button>
+          <button class="filter-btn" data-filter="family">Family</button>
+          <button class="filter-btn" data-filter="budget">Budget</button>
+          <button class="filter-btn" data-filter="luxury">Luxury</button>
+        </div>
+        <button class="btn btn-outline" id="viewAllPackagesBtn">View All Packages</button>
+      </div>
+
+      <div class="packages-grid" id="packagesGrid">
+        <!-- Javascript generates packages dynamically here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Travel Plan Form Section -->
+  <section class="planner-section" id="planner">
+    <div class="container planner-container">
+      <div class="planner-image-content">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Travel Planners" class="planner-img">
+      </div>
+      <div class="planner-form-content">
+        <h2 class="planner-title">Want a Custom Travel Plan?</h2>
+        <p class="planner-subtitle">Share your preferences and our experts will craft the perfect trip for you.</p>
+        
+        <form class="custom-plan-form" id="customPlanForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planName">Full Name</label>
+              <input type="text" id="planName" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label for="planPhone">Phone Number</label>
+              <input type="tel" id="planPhone" placeholder="Your Phone Number" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planEmail">Email</label>
+              <input type="email" id="planEmail" placeholder="Your email" required>
+            </div>
+            <div class="form-group">
+              <label for="planDestination">Destination</label>
+              <select id="planDestination" required>
+                <option value="" disabled selected>Where do you want to go?</option>
+                <option value="Cox's Bazar">Cox's Bazar</option>
+                <option value="Sajek Valley">Sajek Valley</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Dubai">Dubai</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Sreemangal">Sreemangal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planDate">Travel Date</label>
+              <input type="date" id="planDate" required>
+            </div>
+            <div class="form-group">
+              <label for="planBudget">Budget Range</label>
+              <select id="planBudget" required>
+                <option value="" disabled selected>Select budget</option>
+                <option value="Economy">Economy (Under ৳20K)</option>
+                <option value="Mid-range">Mid-range (৳20K - ৳50K)</option>
+                <option value="Premium">Premium (৳50K+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="planTravelers">Travelers</label>
+              <select id="planTravelers" required>
+                <option value="" disabled selected>Number of travelers</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3-5">3 - 5 People</option>
+                <option value="group">Group of 5+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="planMessage">Message (Optional)</label>
+            <textarea id="planMessage" rows="3" placeholder="Tell us your preferences..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary get-plan-btn">
+            Get Free Travel Plan <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Travelers Choose Us -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <h2 class="section-title text-center">Why Travelers Choose Us</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon bg-pink"><i class="fa-solid fa-map-pin"></i></div>
+          <h3 class="feature-label">Expert Planning</h3>
+          <p class="feature-desc">We plan the best routes and experience for you.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon bg-purple"><i class="fa-solid fa-tags"></i></div>
+          <h3 class="feature-label">Transparent Pricing</h3>
+          <p class="feature-desc">No hidden charges. When you see is what you pay.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon bg-teal"><i class="fa-solid fa-handshake"></i></div>
+          <h3 class="feature-label">Trusted Partners</h3>
+          <p class="feature-desc">Verified hotels, airlines and local transport partners.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon bg-blue"><i class="fa-solid fa-headset"></i></div>
+          <h3 class="feature-label">24/7 Support</h3>
+          <p class="feature-desc">Our team is always here to assist you anytime.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon bg-orange"><i class="fa-solid fa-suitcase"></i></div>
+          <h3 class="feature-label">Flexible Packages</h3>
+          <p class="feature-desc">Customize your trip based on your needs and budget.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon bg-red"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="feature-label">Safe & Reliable</h3>
+          <p class="feature-desc">Your safety and satisfaction are our top priority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Your Trip in 3 Simple Steps & Limited Deals -->
+  <section class="steps-deals-section">
+    <div class="container steps-deals-container">
+      
+      <!-- Steps Column -->
+      <div class="steps-column">
+        <h2 class="section-title">Plan Your Trip in 3 Simple Steps</h2>
+        <div class="steps-list">
+          <div class="step-card">
+            <div class="step-badge">01</div>
+            <div>
+              <h3 class="step-title">Choose</h3>
+              <p class="step-desc">Pick a destination or package.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">02</div>
+            <div>
+              <h3 class="step-title">Share</h3>
+              <p class="step-desc">Share your travel date, budget and preferences.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">03</div>
+            <div>
+              <h3 class="step-title">Enjoy</h3>
+              <p class="step-desc">Confirm your booking and enjoy your journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Limited Deals Column -->
+      <div class="deals-column">
+        <div class="deal-card">
+          <div class="deal-badge">20% OFF</div>
+          <div class="deal-image-overlay"></div>
+          <div class="deal-content">
+            <span class="deal-tag">Limited-Time Travel Deals</span>
+            <div class="countdown-timer" id="countdownTimer">
+              <div class="time-box"><span id="days">05</span><label>Days</label></div>
+              <div class="time-box"><span id="hours">14</span><label>Hours</label></div>
+              <div class="time-box"><span id="minutes">36</span><label>Mins</label></div>
+              <div class="time-box"><span id="seconds">48</span><label>Secs</label></div>
+            </div>
+            <h3 class="deal-title">Dubai Holiday Package</h3>
+            <span class="deal-promo">Save up to 20%</span>
+            <div class="deal-price-row">
+              <span class="price-old">৳52,000</span>
+              <span class="price-current">৳41,600</span>
+              <button class="btn btn-white" onclick="openDealInquiry()">Grab Offer Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Stories From Happy Travelers (Testimonials) -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header-centered">
+        <h2 class="section-title">Stories From Happy Travelers <span class="deco-plane"><i class="fa-solid fa-plane-departure"></i></span></h2>
+      </div>
+      
+      <div class="testimonials-layout">
+        <!-- Testimonials Cards Grid -->
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="card-top">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Nusrat Jahan" class="avatar">
+              <div>
+                <h4 class="client-name">Nusrat Jahan</h4>
+                <span class="client-destination">Maldives Trip</span>
+              </div>
+            </div>
+            <p class="client-comment">
+              Our Maldives trip was perfect! Everything was smooth and well organized.
+            </p>
+            <div class="star-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="card-top">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rakib Hasan" class="avatar">
+              <div>
+                <h4 class="client-name">Rakib Hasan</h4>
+                <span class="client-destination">Sajek Valley Tour</span>
+              </div>
+            </div>
+            <p class="client-comment">
+              Amazing experience with my family in Sajek. Highly recommended!
+            </p>
+            <div class="star-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="card-top">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Farhan Ahmed" class="avatar">
+              <div>
+                <h4 class="client-name">Farhan Ahmed</h4>
+                <span class="client-destination">Dubai Trip</span>
+              </div>
+            </div>
+            <p class="client-comment">
+              Dubai tour was fantastic! Great service and support throughout.
+            </p>
+            <div class="star-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="card-top">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Tasnia Rahman" class="avatar">
+              <div>
+                <h4 class="client-name">Tasnia Rahman</h4>
+                <span class="client-destination">Thailand Trip</span>
+              </div>
+            </div>
+            <p class="client-comment">
+              Best travel agency I've ever worked with. Very reliable and helpful.
+            </p>
+            <div class="star-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Sidebar -->
+        <div class="faq-sidebar" id="faqs">
+          <h3 class="faq-title">Frequently Asked Questions</h3>
+          <div class="faq-accordion">
+            <div class="faq-item active">
+              <div class="faq-header">
+                <span>Do you provide customized tour packages?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>Yes! We specialize in custom travel planning. Simply fill out our travel plan form with your preferences, and our destination experts will craft a custom itinerary tailored specifically for you.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>Do you help with visa processing?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>Yes, we provide end-to-end support for visa processing for all major destinations. We assist with document checking, application preparation, and slot booking.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>Can I book only hotels or flights?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>Absolutely. You can reach out to us to book individual flights or hotel stays, or customize packages with select services.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>Is advance payment required?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>A partial booking deposit is required to confirm flight and hotel reservations. The final balance is due before your travel date as per our booking policy.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>Do you provide group tour packages?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>Yes, we regularly organize group tours. We also offer corporate group departures and private custom group packages.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>Can I change my travel date after booking?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                <p>Date modifications are subject to the policies of the airlines and hotels involved. We will make every effort to accommodate changes, though charges may apply.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Moments Gallery Section -->
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-title text-center">Travel Moments We Helped Create</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=400&q=80" alt="Beach Moment"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=400&q=80" alt="Boat Ride Moment"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="Ocean Sunset"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400&q=80" alt="Mountain Lake"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=400&q=80" alt="Road Trip Moment"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=400&q=80" alt="Travel Friends"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400&q=80" alt="Travel Planning Map"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ready to Start CTA Banner -->
+  <section class="ready-cta-section">
+    <div class="cta-overlay"></div>
+    <div class="container cta-container">
+      <div class="cta-text-content">
+        <h2 class="cta-title">Ready to Start Your Next Adventure?</h2>
+        <p class="cta-subtitle">Let our travel experts plan a smooth, memorable and stress-free journey for you.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" onclick="openEnquireModal()">Book a Trip Now</button>
+        <a href="tel:+8801234567890" class="btn btn-secondary">Talk to an Expert</a>
+      </div>
+      <div class="cta-channels">
+        <a href="https://wa.me/8801234567890" target="_blank" class="channel-item">
+          <i class="fa-brands fa-whatsapp whatsapp-color"></i>
+          <div>
+            <span class="channel-label">WhatsApp</span>
+            <span class="channel-action">Chat Now</span>
+          </div>
+        </a>
+        <a href="tel:+8801234567890" class="channel-item">
+          <i class="fa-solid fa-phone-volume call-color"></i>
+          <div>
+            <span class="channel-label">Call Us</span>
+            <span class="channel-action">+880 1234-567890</span>
+          </div>
+        </a>
+        <a href="#" class="channel-item">
+          <i class="fa-brands fa-facebook-messenger messenger-color"></i>
+          <div>
+            <span class="channel-label">Messenger</span>
+            <span class="channel-action">Message Us</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="container footer-grid">
+      <!-- About Column -->
+      <div class="footer-col col-about">
+        <a href="#" class="footer-logo">
+          <i class="fa-solid fa-earth-americas logo-icon"></i>
+          <span>WanderNest</span>
+        </a>
+        <p class="footer-about-text">
+          We create unforgettable travel experiences with professional support, premium services and personalized care.
+        </p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links Columns -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Services</h4>
+        <ul class="footer-links">
+          <li><a href="#">Tour Packages</a></li>
+          <li><a href="#">Visa Assistance</a></li>
+          <li><a href="#">Flight Booking</a></li>
+          <li><a href="#">Hotel Booking</a></li>
+          <li><a href="#">Corporate Travel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Destinations</h4>
+        <ul class="footer-links">
+          <li><a href="#">Bangladesh</a></li>
+          <li><a href="#">Maldives</a></li>
+          <li><a href="#">Dubai</a></li>
+          <li><a href="#">Thailand</a></li>
+          <li><a href="#">Bali</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Travel Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="footer-col col-contact">
+        <h4 class="footer-col-title">Contact Info</h4>
+        <ul class="contact-details-list">
+          <li><i class="fa-solid fa-phone"></i> +880 1234-567890</li>
+          <li><i class="fa-solid fa-envelope"></i> info@wandernest.com</li>
+          <li><i class="fa-solid fa-location-dot"></i> House 12, Road 05, Dhanmondi, Dhaka-1205</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p>&copy; 2026 WanderNest Travel Agency. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking & Inquiry Modal -->
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeInquiryModal()">&times;</button>
+      <div class="modal-header">
+        <h3 id="modalHeading">Enquire for Package</h3>
+        <p id="modalSubheading">Submit your details and we will reach back to you shortly.</p>
+      </div>
+      <form class="modal-form" id="modalInquiryForm">
+        <input type="hidden" id="modalPackageName" value="">
+        <div class="form-group">
+          <label for="modalName">Full Name</label>
+          <input type="text" id="modalName" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="modalPhone">Phone Number</label>
+          <input type="tel" id="modalPhone" placeholder="Your Phone Number" required>
+        </div>
+        <div class="form-group">
+          <label for="modalEmail">Email Address</label>
+          <input type="email" id="modalEmail" placeholder="Your Email Address" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalDate">Departure Date</label>
+            <input type="date" id="modalDate" required>
+          </div>
+          <div class="form-group">
+            <label for="modalTravelers">Travelers</label>
+            <select id="modalTravelers" required>
+              <option value="1">1 Person</option>
+              <option value="2" selected>2 People</option>
+              <option value="3-5">3 - 5 People</option>
+              <option value="group">Group departure</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Alert Toast Notification -->
+  <div class="toast-notification" id="toastNotification">
+    <div class="toast-content">
+      <i class="fa-solid fa-circle-check toast-icon"></i>
+      <div>
+        <h4 class="toast-title">Success</h4>
+        <p class="toast-desc">Your request has been successfully submitted.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
